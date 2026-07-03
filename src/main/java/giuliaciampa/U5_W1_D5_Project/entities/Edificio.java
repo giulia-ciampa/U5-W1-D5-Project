@@ -19,7 +19,7 @@ public class Edificio {
     private UUID idEdificio;
 
     @Column(name = "nome", nullable = false, length = 50)
-    private String nomeEdificio;
+    private String name;
 
     @Column(name = "indirizzo", nullable = false, length = 100)
     private String indirizzoEdificio;
@@ -28,8 +28,8 @@ public class Edificio {
     private String citta;
 
     //COSTRUTTORE
-    public Edificio(String nomeEdificio, String indirizzoEdificio, String citta) {
-        this.nomeEdificio = nomeEdificio;
+    public Edificio(String name, String indirizzoEdificio, String citta) {
+        this.name = name;
         this.indirizzoEdificio = indirizzoEdificio;
         this.citta = citta;
     }
@@ -41,7 +41,7 @@ public class Edificio {
     public String toString() {
         return "Edificio{" +
                 "idEdificio=" + getIdEdificio() +
-                ", nomeEdificio='" + getNomeEdificio() + '\'' +
+                ", nomeEdificio='" + getName() + '\'' +
                 ", indirizzoEdificio='" + getIndirizzoEdificio() + '\'' +
                 ", citta='" + getCitta() + '\'' +
                 '}';

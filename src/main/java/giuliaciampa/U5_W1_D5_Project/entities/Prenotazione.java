@@ -29,7 +29,6 @@ public class Prenotazione {
     @ManyToOne
     private Postazione postazione;
 
-
     @JoinColumn(nullable = false)
     @ManyToOne
     private Utente utente;
@@ -41,11 +40,11 @@ public class Prenotazione {
 
     //COSTRUTTORE
 
-    public Prenotazione(LocalDate dataPrenotazione, Postazione postazione, Utente utente, StatoPostazione statoPostazione) {
+    public Prenotazione(LocalDate dataPrenotazione, Postazione postazione, Utente utente) {
         this.dataPrenotazione = dataPrenotazione;
         this.postazione = postazione;
         this.utente = utente;
-        this.statoPostazione = statoPostazione;
+        this.statoPostazione = StatoPostazione.LIBERA;
     }
 
     //TOSTRING
