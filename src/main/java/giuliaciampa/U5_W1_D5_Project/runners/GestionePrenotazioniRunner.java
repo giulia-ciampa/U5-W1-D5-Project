@@ -4,6 +4,7 @@ import giuliaciampa.U5_W1_D5_Project.entities.*;
 import giuliaciampa.U5_W1_D5_Project.exceptions.BusyStationException;
 import giuliaciampa.U5_W1_D5_Project.exceptions.DuplicateException;
 import giuliaciampa.U5_W1_D5_Project.exceptions.DuplicateReservationDateForUserException;
+import giuliaciampa.U5_W1_D5_Project.exceptions.NotFoundException;
 import giuliaciampa.U5_W1_D5_Project.services.EdificioService;
 import giuliaciampa.U5_W1_D5_Project.services.PostazioneService;
 import giuliaciampa.U5_W1_D5_Project.services.PrenotazioneService;
@@ -139,8 +140,11 @@ public class GestionePrenotazioniRunner implements CommandLineRunner {
 
         //RICERCA PRENOTAZIONI TRAMITE CITTA' E TIPO
         System.out.println("TEST RICERCA POSTAZIONI");
-        List<Postazione> postazioniTrovate = postazioneService.cercaPostazioni(TipoPostazione.PRIVATO, "Roma");
-        
+        try {
+            List<Postazione> postazioniTrovate = postazioneService.cercaPostazioni(TipoPostazione.PRIVATO, "Roma");
+        } catch (NotFoundException e) {
+            System.out.println(e.getMessage());
+        }
 
     }
 
